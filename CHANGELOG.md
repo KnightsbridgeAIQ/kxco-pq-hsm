@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.3 (2026-12-20)
+
+Dependencies. No source file changed and the API is the same.
+
+- `kxco-post-quantum` dependency floor moves from `^1.14.0` to `^1.15.0`, the current release. It pins `@noble/post-quantum` 0.8.0, and its own `verify` functions still return false on a signature of the wrong length.
+- Development dependency fast-check 4.11.0 to 4.11.1.
+
 ## 1.9.2 (2026-10-29)
 
 Documentation only. No source file changed and the API is the same.
