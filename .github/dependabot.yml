@@ -30,3 +30,19 @@ updates:
     commit-message:
       prefix: ci
       include: scope
+
+  # The CI token images in ci/ are pinned by digest; this keeps the digests current.
+  - package-ecosystem: docker
+    directory: "/ci"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - docker
+    commit-message:
+      prefix: ci
+      include: scope

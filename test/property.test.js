@@ -18,7 +18,7 @@
 
 import { test, after } from 'node:test'
 import assert from 'node:assert/strict'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -71,8 +71,8 @@ const persisted = {
   kem: (await backends.file.keygen('persist-kem', 'ml-kem-768')).publicKey,
 }
 
-test('the harness fails a property that is false', () => {
-  assert.throws(() => fc.assert(fc.property(fc.integer(), (x) => x + 1 === x), { numRuns: 10 }))
+test('the harness fails a property that is false', async () => {
+  await assert.rejects(fc.assert(fc.property(fc.integer(), (x) => x + 1 === x), { numRuns: 10 }))
 })
 
 test('ML-DSA-65: any message signed through PqHsm verifies with kxco-post-quantum, and a changed message does not', async () => {
