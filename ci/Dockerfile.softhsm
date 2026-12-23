@@ -2,7 +2,7 @@
 # Tag 2.7.0 (Jan 2026) has zero occurrences of CKM_ML_DSA; master has 12.
 # ML-DSA in SoftHSM is implemented over OpenSSL, so the base image is chosen
 # for an OpenSSL that actually provides ML-DSA.
-FROM debian:trixie
+FROM debian:trixie@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       git build-essential automake autoconf libtool pkg-config \
