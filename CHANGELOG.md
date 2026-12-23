@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.5 (2026-12-23)
+
+Code quality. No change to the API or its behaviour.
+
+- **ESLint in CI.** ESLint 10 with its recommended rules now runs on every push and pull request, before the tests, across `src`, `test` and the scripts (`npm run lint`). Two rules are relaxed on purpose: names starting with `_` mark values kept unused deliberately, and an empty `catch` marks a failure that is expected and changes nothing. Each finding the first run raised is fixed here.
+- **`src/backends/pkcs11.js`.** Two constants, `CKM_ML_DSA` (0x1d) and `CKM_ML_KEM` (0x17), were declared and never read: both mechanisms are used only when passed to the constructor. Their spec values now sit in the comment above the table. Reading the public key on restore assigns it once instead of initialising it to `null` first.
+
 ## 1.9.4 (2026-12-23)
 
 Dependencies. No change to the API or its behaviour.

@@ -1,6 +1,6 @@
 {
   "name": "kxco-pq-hsm",
-  "version": "1.9.4",
+  "version": "1.9.5",
   "description": "Post-quantum key custody on the HSM you already run. ML-DSA-87 and ML-DSA-65 keys generated on a PKCS#11 token with CKA_EXTRACTABLE=false and signed with C_Sign, so the private key never enters host memory. ML-KEM-1024 and ML-KEM-768, and an Argon2id file store, included.",
   "keywords": [
     "post-quantum",
@@ -77,14 +77,15 @@
     "kxco-post-quantum": "^1.16.2"
   },
   "optionalDependencies": {
-    "pkcs11js": "^2.1.0",
-    "koffi": "^3.5.0"
+    "koffi": "^3.5.0",
+    "pkcs11js": "^2.1.0"
   },
   "scripts": {
     "test": "node --test test/hsm.test.js test/signing-mode.test.js test/pkcs11-parameter-set.test.js test/property.test.js test/ml-kem-1024.test.js test/kem-on-token.test.js",
     "test:softhsm": "node --test test/softhsm-integration.test.js",
     "test:kryoptic": "kryoptic-token.sh && node --test test/pkcs11-ml-kem.integration.test.js",
-    "evidence": "node scripts/build-evidence.mjs"
+    "evidence": "node scripts/build-evidence.mjs",
+    "lint": "eslint ."
   },
   "funding": "https://kxco.ai",
   "publishConfig": {
@@ -92,7 +93,10 @@
     "access": "public"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
     "fast-check": "5.0.1",
+    "globals": "^17.15.1",
     "kxco-pq-hsm-1-7-0": "npm:kxco-pq-hsm@1.7.0",
     "pkcs11js": "^2.1.6"
   }
