@@ -9,6 +9,7 @@
 [![Socket](https://socket.dev/api/badge/npm/package/kxco-pq-hsm)](https://socket.dev/npm/package/kxco-pq-hsm)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](./LICENSE)
 [![node](https://img.shields.io/node/v/kxco-pq-hsm.svg)](https://nodejs.org)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18605/badge)](https://www.bestpractices.dev/projects/18605)
 
 HSM integration layer for the KXCO post-quantum stack. ML-DSA-87 and ML-DSA-65 signing and ML-KEM-1024 and ML-KEM-768 decapsulation, with private key material held on the token or encrypted at rest under a key the token never releases.
 
