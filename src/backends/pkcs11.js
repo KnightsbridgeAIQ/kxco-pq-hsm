@@ -35,9 +35,9 @@ const unb64u = (s) => Buffer.from(s, 'base64url')
 
 // PKCS#11 v3.2 values, taken from the specification header rather than guessed.
 // A token that predates v3.2 exposes ML-DSA under a vendor-defined value, which
-// is why both are constructor options.
+// is why both are constructor options: CKM_ML_DSA is 0x1d and
+// CKM_ML_KEM is 0x17 in v3.2, and neither is used unless it is passed in.
 const CKM_ML_DSA_KEY_PAIR_GEN = 0x1c
-const CKM_ML_DSA              = 0x1d
 const CKK_ML_DSA              = 0x4a
 const CKA_PARAMETER_SET       = 0x61d
 const CKP_ML_DSA_65           = 0x2
@@ -54,7 +54,6 @@ const ALGORITHM_OF = new Map([...PARAMETER_SET_OF].map(([alg, value]) => [value,
 // each key's parameter set in CKA_PARAMETER_SET, and a key is read back as the
 // set the token says it is. ML-KEM-512 (0x1) is not a set this package uses.
 const CKM_ML_KEM_KEY_PAIR_GEN = 0x0f
-const CKM_ML_KEM              = 0x17
 const CKK_ML_KEM              = 0x49
 const CKK_GENERIC_SECRET      = 0x10
 const CKA_ENCAPSULATE         = 0x633
@@ -643,9 +642,8 @@ export class Pkcs11Backend {
     const publicHandle = pair.publicKey ?? pair.pubKey
     const privateHandle = pair.privateKey ?? pair.prvKey
 
-    let publicKey = null
     const [{ value }] = this.#p11.C_GetAttributeValue(this.#session, publicHandle, [{ type: CKA_VALUE }])
-    publicKey = b64u(value)
+    const publicKey = b64u(value)
 
     this.#store.set(label, { alg, handle: privateHandle, publicHandle, publicKey })
 

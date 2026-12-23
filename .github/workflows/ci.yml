@@ -33,6 +33,7 @@ jobs:
           SOFTHSM2_CONF=/tmp/softhsm2.conf softhsm2-util --init-token --free --label "kxco-test" --pin 1234 --so-pin 0000
 
       - run: npm ci
+      - run: npm run lint
       - run: npm test
         env:
           PKCS11_LIB: /usr/lib/x86_64-linux-gnu/softhsm/libsofthsm2.so
